@@ -47,5 +47,4 @@ public:
 	float GetItemWeight() const { return ItemData.ItemWeight; }
 	UFUNCTION(BlueprintCallable, Category="Item")
 	float GetItemSize() const { return ItemData.ItemSize; }
-
 };
