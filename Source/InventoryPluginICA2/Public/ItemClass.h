@@ -18,7 +18,7 @@ struct FItemProperties
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Item Properties")
 	float ItemSize = 0.0f;
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category="Item Properties")
-	class UTexture2D* Icon = nullptr;
+	class UTexture2D* ItemIcon = nullptr;
 };
 
 UCLASS()
@@ -47,4 +47,6 @@ public:
 	float GetItemWeight() const { return ItemData.ItemWeight; }
 	UFUNCTION(BlueprintCallable, Category="Item")
 	float GetItemSize() const { return ItemData.ItemSize; }
+	UFUNCTION(BlueprintCallable, Category="Item")
+	UTexture2D* GetItemIcon() const { return ItemData.ItemIcon; }
 };
