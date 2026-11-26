@@ -83,3 +83,20 @@ TArray<FItemProperties> UInventoryComponent::GetItems() const
 	return Items;
 }
 
+void UInventoryComponent::SortInventoryByWeight()
+{
+	for (int i = 1; i < Items.Num(); i++)
+	{
+		FItemProperties StoredItem = Items[i];
+		int j = i - 1;
+		
+		while (j >= 0 && Items[j].ItemWeight > StoredItem.ItemWeight)
+		{
+			Items[j + 1] = Items[j];
+			j--;
+		}
+		
+		Items[j + 1] = StoredItem;
+	}
+}
+

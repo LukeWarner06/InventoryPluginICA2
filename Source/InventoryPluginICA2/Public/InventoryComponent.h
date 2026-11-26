@@ -41,6 +41,9 @@ public:
 	
 	UFUNCTION(BlueprintPure, Category="Items")
 	TArray<FItemProperties> GetItems() const;
+	
+	UFUNCTION(BlueprintCallable, Category="Items")
+	void SortInventoryByWeight();
 
 private:
 	UPROPERTY()
