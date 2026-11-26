@@ -54,4 +54,13 @@ public:
 private:
 	UPROPERTY()
 	TArray<FItemProperties> Items;
+
+	enum class ESortingProperty
+	{
+		Weight,
+		Size,
+		Name
+	};
+	
+	void SortInventory(ESortingProperty SortingProperty);
 };

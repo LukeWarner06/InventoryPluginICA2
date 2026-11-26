@@ -85,47 +85,48 @@ TArray<FItemProperties> UInventoryComponent::GetItems() const
 
 void UInventoryComponent::SortInventoryByWeight()
 {
-	for (int i = 1; i < Items.Num(); i++)
-	{
-		FItemProperties StoredItem = Items[i];
-		int j = i - 1;
-		
-		while (j >= 0 && Items[j].ItemWeight > StoredItem.ItemWeight)
-		{
-			Items[j + 1] = Items[j];
-			j--;
-		}
-		
-		Items[j + 1] = StoredItem;
-	}
+	SortInventory(ESortingProperty::Weight);
 }
 
 void UInventoryComponent::SortInventoryBySize()
 {
-	for (int i = 1; i < Items.Num(); i++)
-	{
-		FItemProperties StoredItem = Items[i];
-		int j = i - 1;
-		
-		while (j >= 0 && Items[j].ItemSize > StoredItem.ItemSize)
-		{
-			Items[j + 1] = Items[j];
-			j--;
-		}
-		
-		Items[j + 1] = StoredItem;
-	}
+	SortInventory(ESortingProperty::Size);
 }
 
 void UInventoryComponent::SortInventoryByName()
+{
+	SortInventory(ESortingProperty::Name);
+}
+
+void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 {
 	for (int i = 1; i < Items.Num(); i++)
 	{
 		FItemProperties StoredItem = Items[i];
 		int j = i - 1;
 		
-		while (j >= 0 && Items[j].ItemName.CompareToCaseIgnored(StoredItem.ItemName) > 0)
+		while (j >= 0)
 		{
+			bool ShouldSwitch = false;
+			
+			switch (SortingProperty)
+			{
+			case ESortingProperty::Weight:
+				ShouldSwitch = Items[j].ItemWeight > StoredItem.ItemWeight;
+				break;
+			case ESortingProperty::Size:
+				ShouldSwitch = Items[j].ItemSize > StoredItem.ItemSize;
+				break;
+			case ESortingProperty::Name:
+				ShouldSwitch = Items[j].ItemName.CompareToCaseIgnored(StoredItem.ItemName) > 0;
+				break;
+			}
+			
+			if (!ShouldSwitch)
+			{
+				break;
+			}
+			
 			Items[j + 1] = Items[j];
 			j--;
 		}
@@ -133,4 +134,3 @@ void UInventoryComponent::SortInventoryByName()
 		Items[j + 1] = StoredItem;
 	}
 }
-
