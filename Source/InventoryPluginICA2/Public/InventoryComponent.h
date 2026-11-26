@@ -27,14 +27,20 @@ public:
 	UFUNCTION(BlueprintCallable, Category="Items")
 	bool AddItem(const FItemProperties& ItemProperties);
 	
-	UFUNCTION(BlueprintPure, Category="Items")
-	int32 GetItemCount() const;
-	
 	UFUNCTION(BlueprintCallable, Category="Items")
 	bool RemoveItem(int32 ItemIndex);
 	
 	UFUNCTION(BlueprintPure, Category="Items")
+	int32 GetItemCount() const;
+	
+	UFUNCTION(BlueprintPure, Category="Items")
 	float GetTotalWeight() const;
+	
+	UFUNCTION(BlueprintPure, Category="Items")
+	float GetTotalSize() const;
+	
+	UFUNCTION(BlueprintPure, Category="Items")
+	TArray<FItemProperties> GetItems() const;
 
 private:
 	UPROPERTY()

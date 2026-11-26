@@ -66,3 +66,20 @@ float UInventoryComponent::GetTotalWeight() const
 	return TotalWeight;
 }
 
+float UInventoryComponent::GetTotalSize() const
+{
+	float TotalSize = 0.f;
+	
+	for (const FItemProperties& currentItem : Items)
+	{
+		TotalSize += currentItem.ItemSize;
+	}
+	
+	return TotalSize;
+}
+
+TArray<FItemProperties> UInventoryComponent::GetItems() const
+{
+	return Items;
+}
+
