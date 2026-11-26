@@ -100,3 +100,37 @@ void UInventoryComponent::SortInventoryByWeight()
 	}
 }
 
+void UInventoryComponent::SortInventoryBySize()
+{
+	for (int i = 1; i < Items.Num(); i++)
+	{
+		FItemProperties StoredItem = Items[i];
+		int j = i - 1;
+		
+		while (j >= 0 && Items[j].ItemSize > StoredItem.ItemSize)
+		{
+			Items[j + 1] = Items[j];
+			j--;
+		}
+		
+		Items[j + 1] = StoredItem;
+	}
+}
+
+void UInventoryComponent::SortInventoryByName()
+{
+	for (int i = 1; i < Items.Num(); i++)
+	{
+		FItemProperties StoredItem = Items[i];
+		int j = i - 1;
+		
+		while (j >= 0 && Items[j].ItemName.CompareToCaseIgnored(StoredItem.ItemName) > 0)
+		{
+			Items[j + 1] = Items[j];
+			j--;
+		}
+		
+		Items[j + 1] = StoredItem;
+	}
+}
+

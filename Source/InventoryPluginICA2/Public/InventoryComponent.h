@@ -44,6 +44,12 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category="Items")
 	void SortInventoryByWeight();
+	
+	UFUNCTION(BlueprintCallable, Category="Items")
+	void SortInventoryBySize();
+	
+	UFUNCTION(BlueprintCallable, Category="Items")
+	void SortInventoryByName();
 
 private:
 	UPROPERTY()
