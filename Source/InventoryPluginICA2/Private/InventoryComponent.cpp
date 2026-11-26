@@ -54,3 +54,15 @@ bool UInventoryComponent::RemoveItem(int32 ItemIndex)
 	return false;
 }
 
+float UInventoryComponent::GetTotalWeight() const
+{
+	float TotalWeight = 0.f;
+	
+	for (const FItemProperties& currentItem : Items)
+	{
+		TotalWeight += currentItem.ItemWeight;
+	}
+	
+	return TotalWeight;
+}
+

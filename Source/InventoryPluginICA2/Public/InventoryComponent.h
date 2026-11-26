@@ -32,6 +32,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category="Items")
 	bool RemoveItem(int32 ItemIndex);
+	
+	UFUNCTION(BlueprintPure, Category="Items")
+	float GetTotalWeight() const;
 
 private:
 	UPROPERTY()
