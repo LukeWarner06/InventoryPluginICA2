@@ -98,6 +98,23 @@ void UInventoryComponent::SortInventoryByName()
 	SortInventory(ESortingProperty::Name);
 }
 
+TArray<FItemProperties> UInventoryComponent::SearchInventoryByName(const FString& SearchQuery) const
+{
+	TArray<FItemProperties> MatchingItems;
+	
+	for (const FItemProperties& CurrentItem : Items)
+	{
+		FString ItemNameString = CurrentItem.ItemName.ToString();
+		
+		if (ItemNameString.Contains(SearchQuery))
+		{
+			MatchingItems.Add(CurrentItem);
+		}
+	}
+	
+	return MatchingItems;
+}
+
 void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 {
 	for (int i = 1; i < Items.Num(); i++)
@@ -134,3 +151,4 @@ void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 		Items[j + 1] = StoredItem;
 	}
 }
+

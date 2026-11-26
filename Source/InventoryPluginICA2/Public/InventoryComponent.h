@@ -50,6 +50,9 @@ public:
 	
 	UFUNCTION(BlueprintCallable, Category="Items")
 	void SortInventoryByName();
+	
+	UFUNCTION(BlueprintPure, Category="Items")
+	TArray<FItemProperties> SearchInventoryByName(const FString& SearchQuery) const;
 
 private:
 	UPROPERTY()
