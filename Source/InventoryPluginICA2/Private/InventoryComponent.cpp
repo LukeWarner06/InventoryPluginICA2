@@ -34,6 +34,11 @@ void UInventoryComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 
 bool UInventoryComponent::AddItem(const FItemProperties& ItemProperties)
 {
+	if (ItemProperties.ItemSize < 0 || ItemProperties.ItemWeight < 0)
+	{
+		return false;
+	}
+	
 	float ProjectedSize = GetTotalSize() + ItemProperties.ItemSize;
 	
 	if (ProjectedSize > MaxSize)
@@ -124,7 +129,26 @@ TArray<FItemProperties> UInventoryComponent::SearchInventoryByName(const FString
 
 float UInventoryComponent::GetMovementSpeedMultiplier() const
 {
-	return 0.f;
+	float CurrentWeight = GetTotalWeight();
+	
+	if (MaxWeight <= 0)
+	{
+		return 1.0f;
+	}
+	
+	if (CurrentWeight <= MaxWeight)
+	{
+		return 1.0f;
+	}
+	
+	float ExcessWeight = CurrentWeight - MaxWeight;
+	float ExcessWeightRatio = ExcessWeight / MaxWeight;
+	float MovementPenalty = ExcessWeightRatio * SpeedPenaltyStrength;
+	float DesiredMovementSpeed  = 1.0f - MovementPenalty;
+	
+	float ClampedMovementMultiplier = FMath::Clamp(MinimumMovementMultiplier, 0.05f, 1.0f);
+	
+	return FMath::Clamp(DesiredMovementSpeed, ClampedMovementMultiplier, 1.0f);
 }
 
 void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)

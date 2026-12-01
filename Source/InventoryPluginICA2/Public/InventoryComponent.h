@@ -61,10 +61,15 @@ private:
 	UPROPERTY()
 	TArray<FItemProperties> Items;
 	
-	UPROPERTY(EditAnywhere, Category="Inventory Capacity")
+	UPROPERTY(EditAnywhere, Category="Inventory Capacity", meta=(ClampMin="0.01"))
 	float MaxWeight = 20.0f;
-	UPROPERTY(EditAnywhere, Category="Inventory Capacity")
+	UPROPERTY(EditAnywhere, Category="Inventory Capacity", meta=(ClampMin="0.0"))
 	float MaxSize = 15.0f;
+	
+	UPROPERTY(EditAnywhere, Category="Inventory Capacity", meta=(ClampMin="0.0"))
+	float SpeedPenaltyStrength = 1.2f;
+	UPROPERTY(EditAnywhere, Category="Inventory Capacity", meta=(ClampMin="0.05", ClampMax="1.0"))
+	float MinimumMovementMultiplier = 0.05f;
 
 	enum class ESortingProperty
 	{
