@@ -34,6 +34,13 @@ void UInventoryComponent::TickComponent(float DeltaTime, ELevelTick TickType, FA
 
 bool UInventoryComponent::AddItem(const FItemProperties& ItemProperties)
 {
+	float ProjectedSize = GetTotalSize() + ItemProperties.ItemSize;
+	
+	if (ProjectedSize > MaxSize)
+	{
+		return false;
+	}
+	
 	Items.Add(ItemProperties);
 	return true;
 }
@@ -115,6 +122,11 @@ TArray<FItemProperties> UInventoryComponent::SearchInventoryByName(const FString
 	return MatchingItems;
 }
 
+float UInventoryComponent::GetMovementSpeedMultiplier() const
+{
+	return 0.f;
+}
+
 void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 {
 	for (int i = 1; i < Items.Num(); i++)
@@ -151,4 +163,3 @@ void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 		Items[j + 1] = StoredItem;
 	}
 }
-

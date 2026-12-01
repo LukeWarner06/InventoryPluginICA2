@@ -53,10 +53,18 @@ public:
 	
 	UFUNCTION(BlueprintPure, Category="Items")
 	TArray<FItemProperties> SearchInventoryByName(const FString& SearchQuery) const;
+	
+	UFUNCTION(BlueprintPure, Category="Inventory Capacity")
+	float GetMovementSpeedMultiplier() const;
 
 private:
 	UPROPERTY()
 	TArray<FItemProperties> Items;
+	
+	UPROPERTY(EditAnywhere, Category="Inventory Capacity")
+	float MaxWeight = 20.0f;
+	UPROPERTY(EditAnywhere, Category="Inventory Capacity")
+	float MaxSize = 15.0f;
 
 	enum class ESortingProperty
 	{
