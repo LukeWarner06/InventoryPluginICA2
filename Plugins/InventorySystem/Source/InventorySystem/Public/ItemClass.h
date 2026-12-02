@@ -7,7 +7,7 @@
 #include "ItemClass.generated.h"
 
 USTRUCT(BlueprintType)
-struct FItemProperties
+struct INVENTORYSYSTEM_API FItemProperties
 {
 	GENERATED_BODY()
 	
@@ -22,7 +22,7 @@ struct FItemProperties
 };
 
 UCLASS()
-class INVENTORYPLUGINICA2_API AItemClass : public AActor
+class INVENTORYSYSTEM_API AItemClass : public AActor
 {
 	GENERATED_BODY()
 	
