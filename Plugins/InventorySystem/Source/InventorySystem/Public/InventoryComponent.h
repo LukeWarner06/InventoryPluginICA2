@@ -7,6 +7,8 @@
 #include "ItemClass.h"
 #include "InventoryComponent.generated.h"
 
+DECLARE_DYNAMIC_MULTICAST_DELEGATE(FOnInventoryModified);
+
 UCLASS( ClassGroup=(Custom), meta=(BlueprintSpawnableComponent) )
 class INVENTORYSYSTEM_API UInventoryComponent : public UActorComponent
 {
@@ -23,6 +25,9 @@ protected:
 public:	
 	// Called every frame
 	virtual void TickComponent(float DeltaTime, ELevelTick TickType, FActorComponentTickFunction* ThisTickFunction) override;
+	
+	UPROPERTY(BlueprintAssignable)
+	FOnInventoryModified OnInventoryModifiedDelegate;
 	
 	UFUNCTION(BlueprintCallable, Category="Items")
 	bool AddItem(const FItemProperties& ItemProperties);

@@ -47,6 +47,7 @@ bool UInventoryComponent::AddItem(const FItemProperties& ItemProperties)
 	}
 	
 	Items.Add(ItemProperties);
+	OnInventoryModifiedDelegate.Broadcast();
 	return true;
 }
 
@@ -60,6 +61,7 @@ bool UInventoryComponent::RemoveItem(int32 ItemIndex)
 	if (Items.IsValidIndex(ItemIndex))
 	{
 		Items.RemoveAt(ItemIndex);
+		OnInventoryModifiedDelegate.Broadcast();
 		return true;
 	}
 	
@@ -153,6 +155,8 @@ float UInventoryComponent::GetMovementSpeedMultiplier() const
 
 void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 {
+	bool ItemMoved = false;
+	
 	for (int i = 1; i < Items.Num(); i++)
 	{
 		FItemProperties StoredItem = Items[i];
@@ -182,8 +186,13 @@ void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 			
 			Items[j + 1] = Items[j];
 			j--;
+			ItemMoved = true;
 		}
 		
 		Items[j + 1] = StoredItem;
+	}
+	if (ItemMoved)
+	{
+		OnInventoryModifiedDelegate.Broadcast();
 	}
 }
