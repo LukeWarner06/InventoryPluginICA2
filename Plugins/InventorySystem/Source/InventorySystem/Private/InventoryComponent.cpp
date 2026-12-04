@@ -153,6 +153,16 @@ float UInventoryComponent::GetMovementSpeedMultiplier() const
 	return FMath::Clamp(DesiredMovementSpeed, ClampedMovementMultiplier, 1.0f);
 }
 
+float UInventoryComponent::GetMaxWeight() const
+{
+	return MaxWeight;
+}
+
+float UInventoryComponent::GetMaxSize() const
+{
+	return MaxSize;
+}
+
 void UInventoryComponent::SortInventory(ESortingProperty SortingProperty)
 {
 	bool ItemMoved = false;

@@ -61,6 +61,12 @@ public:
 	
 	UFUNCTION(BlueprintPure, Category="Inventory Capacity")
 	float GetMovementSpeedMultiplier() const;
+	
+	UFUNCTION(BlueprintPure, Category="Inventory Capacity")
+	float GetMaxWeight() const;
+	
+	UFUNCTION(BlueprintPure, Category="Inventory Capacity")
+	float GetMaxSize() const;
 
 private:
 	UPROPERTY()
